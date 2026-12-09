@@ -202,9 +202,9 @@ One line at a time. A line is one logical statement. A construct that cannot
 be split (a signature with several parameters, a chained call) is dictated
 line by line with a word on each.
 
-Pure syntax never gets its own step: `{`, `}`, `/**`, `*/`, a closing `);`.
-It comes with the meaningful line it belongs to. A comment opener comes with
-the comment's first line; a method's braces come with its first statement.
+Things like `{`, `}` or a couple of comment characters (`/**`, `*/`) do not
+get their own exchange. They come together with the line of code they belong
+to.
 
 A SQL statement is one unit: dictate it as a whole block.
 
