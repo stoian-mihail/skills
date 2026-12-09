@@ -174,9 +174,42 @@ Open the first pending section. Say which file to open and where to go in
 it. Give the reason from the prose. Dictate the first line of the first
 block. Then wait.
 
+**Step format.** Opening a section is a numbered step, written exactly like
+this and nothing more:
+
+    **Step 1. Create a new method `setAddress` in `NavisionEntity`.**
+    It splits an address into `address` and `address2`, and every class that
+    sets an address inherits it.
+
+    In `NavisionEntity.php`, after line 21, type:
+
+        public function setAddress($address)
+
+- The heading is an imperative sentence with its verb: "Create a new
+  method", "Modify the method", "Add a constant", "Replace the line".
+  Never a label like "setAddress — new" or "new method setAddress": that is
+  the plan's heading style, not an instruction.
+- The why is one or two sentences, from the section's prose.
+- The location is a line number or "after/before <line content>". Do not
+  describe what the user can see on screen, keystrokes ("press Enter
+  twice"), or indentation.
+- Every later line inside the same section is only the location if it
+  changed, and the code. No why unless the user asks.
+- When the user asks a question, answer it and stop. Do not re-send the
+  step.
+
 One line at a time. A line is one logical statement. A construct that cannot
 be split (a signature with several parameters, a chained call) is dictated
 line by line with a word on each.
+
+Pure syntax never gets its own step: `{`, `}`, `/**`, `*/`, a closing `);`.
+It comes with the meaningful line it belongs to. A comment opener comes with
+the comment's first line; a method's braces come with its first statement.
+
+A SQL statement is one unit: dictate it as a whole block.
+
+Keep every code line under about 60 characters. Break longer lines so no
+code block scrolls sideways.
 
 When modifying existing code, confirm the current line is what you expect
 before dictating the change, so you are not working from a stale read.
